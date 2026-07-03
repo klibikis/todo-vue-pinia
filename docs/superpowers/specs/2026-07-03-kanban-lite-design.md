@@ -52,7 +52,7 @@ Single Pinia store, `src/stores/tasks.ts` — one entity domain, so all task log
 ## Persistence
 
 - Load from localStorage on store initialization through a validating parser: malformed or missing data falls back to an empty board, never crashes
-- Save on every change via `store.$subscribe`
+- Save on every task change via a deep watcher on the `tasks` array inside the store (`$subscribe` was considered but would also fire on filter-state changes, which are deliberately session-only)
 - All storage access isolated in `src/utils/storage.ts`
 
 ## Components
