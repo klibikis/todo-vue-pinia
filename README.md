@@ -26,7 +26,7 @@ Other scripts: `npm run build` (strict typecheck + production build), `npm run p
 
 **Filtering as derived state.** Components never filter tasks themselves; the store exposes a `visibleTasks` getter (text + status filters applied) and `tasksByStatus(status)` for the columns. There is a single source of truth for "what is visible", so the card counts, columns, and any future consumers can never disagree.
 
-**Persistence via a deep watcher, isolated in `src/utils/storage.ts`.** The store watches only the `tasks` array (filter state is deliberately session-only) and saves on every change. Loading goes through a validating parser: every record is type-checked at runtime, and malformed or corrupt data degrades to an empty board instead of crashing the app. No component touches `localStorage` directly.
+**Persistence via a deep watcher in the store, with `localStorage` access isolated in `src/utils/storage.ts`.** The store watches only the `tasks` array (filter state is deliberately session-only) and saves on every change. Loading goes through a validating parser: every record is type-checked at runtime, and malformed or corrupt data degrades to an empty board instead of crashing the app. No component touches `localStorage` directly.
 
 **Native HTML5 drag-and-drop, no library.** The requirement is simple — move a card between three columns — so `draggable`, `dragover`, and `drop` with the task id in `dataTransfer` cover it without a dependency. Since native drag-and-drop is mouse-only, the edit form's status selector provides an accessible alternative.
 

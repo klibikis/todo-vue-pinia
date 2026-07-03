@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useTaskStore, type TaskDraft } from './stores/tasks'
 import { TASK_STATUSES, type Task, type TaskStatus } from './types/task'
 import FilterBar from './components/FilterBar.vue'
@@ -13,6 +13,10 @@ const formOpen = ref(false)
 const editingTask = ref<Task | null>(null)
 const newTaskStatus = ref<TaskStatus>('todo')
 const deletingTask = ref<Task | null>(null)
+
+const filtersActive = computed(
+  () => store.searchQuery.trim() !== '' || store.statusFilter !== 'all',
+)
 
 function openCreate(status: TaskStatus = 'todo'): void {
   editingTask.value = null
@@ -53,6 +57,7 @@ function confirmDelete(): void {
         :key="status"
         :status="status"
         :tasks="store.tasksByStatus(status)"
+        :filters-active="filtersActive"
         @add="openCreate(status)"
         @edit="openEdit"
         @delete="(task) => (deletingTask = task)"

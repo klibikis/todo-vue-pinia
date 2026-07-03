@@ -15,18 +15,23 @@ const description = ref(props.task?.description ?? '')
 const status = ref<TaskStatus>(props.task?.status ?? props.initialStatus)
 const showError = ref(false)
 const titleInput = useTemplateRef<HTMLInputElement>('titleInput')
+let previouslyFocused: Element | null = null
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape') emit('close')
 }
 
 onMounted(() => {
+  previouslyFocused = document.activeElement
   document.addEventListener('keydown', onKeydown)
   titleInput.value?.focus()
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeydown)
+  if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+    previouslyFocused.focus()
+  }
 })
 
 function submit(): void {

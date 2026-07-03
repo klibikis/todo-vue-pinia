@@ -9,18 +9,23 @@ const emit = defineEmits<{
 }>()
 
 const confirmButton = useTemplateRef<HTMLButtonElement>('confirmButton')
+let previouslyFocused: Element | null = null
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape') emit('cancel')
 }
 
 onMounted(() => {
+  previouslyFocused = document.activeElement
   document.addEventListener('keydown', onKeydown)
   confirmButton.value?.focus()
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeydown)
+  if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+    previouslyFocused.focus()
+  }
 })
 </script>
 

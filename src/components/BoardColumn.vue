@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { STATUS_LABELS, type Task, type TaskStatus } from '../types/task'
 import TaskCard from './TaskCard.vue'
 
-defineProps<{ status: TaskStatus; tasks: Task[] }>()
+defineProps<{ status: TaskStatus; tasks: Task[]; filtersActive: boolean }>()
 
 const emit = defineEmits<{
   add: []
@@ -54,7 +54,7 @@ function onDrop(event: DragEvent): void {
         @delete="emit('delete', task)"
       />
     </TransitionGroup>
-    <p v-if="tasks.length === 0" class="empty">No tasks</p>
+    <p v-if="tasks.length === 0" class="empty">{{ filtersActive ? 'No matching tasks' : 'No tasks' }}</p>
     <button class="btn btn-ghost add-btn" @click="emit('add')">+ Add task</button>
   </section>
 </template>

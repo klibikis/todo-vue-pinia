@@ -33,7 +33,7 @@ function onDragStart(event: DragEvent): void {
   >
     <div class="task-card-top">
       <h3 class="task-title">{{ task.title }}</h3>
-      <div class="task-actions">
+      <div class="task-actions" @dblclick.stop>
         <button class="icon-btn" aria-label="Edit task" @click="emit('edit')">✎</button>
         <button class="icon-btn danger" aria-label="Delete task" @click="emit('delete')">✕</button>
       </div>
