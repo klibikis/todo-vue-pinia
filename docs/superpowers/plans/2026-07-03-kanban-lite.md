@@ -109,12 +109,13 @@ export default defineConfig({
 }
 ```
 
-`.gitignore`:
+`.gitignore` (replace the existing file):
 ```
 node_modules
 dist
 *.local
 .DS_Store
+.idea
 ```
 
 `index.html`:
