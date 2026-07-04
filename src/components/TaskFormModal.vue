@@ -50,20 +50,20 @@ const submit = (): void => {
 
 <template>
   <div class="modal-backdrop" @click.self="emit('close')">
-    <div class="modal" role="dialog" aria-modal="true" :aria-label="task ? 'Edit task' : 'New task'">
-      <h2>{{ task ? 'Edit task' : 'New task' }}</h2>
+    <div class="modal" role="dialog" aria-modal="true" :aria-label="task ? 'Rediģēt uzdevumu' : 'Jauns uzdevums'">
+      <h2>{{ task ? 'Rediģēt uzdevumu' : 'Jauns uzdevums' }}</h2>
       <form @submit.prevent="submit">
         <label class="field">
-          <span>Title <span class="required">*</span></span>
-          <input ref="titleInput" v-model="title" type="text" placeholder="What needs to be done?" />
-          <span v-if="showError && title.trim() === ''" class="error">Title is required.</span>
+          <span>Nosaukums <span class="required">*</span></span>
+          <input ref="titleInput" v-model="title" type="text" placeholder="Kas jāizdara?" />
+          <span v-if="showError && title.trim() === ''" class="error">Nosaukums ir obligāts.</span>
         </label>
         <label class="field">
-          <span>Description</span>
-          <textarea v-model="description" rows="3" placeholder="Optional details…"></textarea>
+          <span>Apraksts</span>
+          <textarea v-model="description" rows="3" placeholder="Neobligātas detaļas…"></textarea>
         </label>
         <label class="field">
-          <span>Status</span>
+          <span>Statuss</span>
           <select v-model="status">
             <option v-for="option in TASK_STATUSES" :key="option" :value="option">
               {{ STATUS_LABELS[option] }}
@@ -71,8 +71,8 @@ const submit = (): void => {
           </select>
         </label>
         <div class="modal-actions">
-          <button type="button" class="btn" @click="emit('close')">Cancel</button>
-          <button type="submit" class="btn btn-primary">{{ task ? 'Save' : 'Create' }}</button>
+          <button type="button" class="btn" @click="emit('close')">Atcelt</button>
+          <button type="submit" class="btn btn-primary">{{ task ? 'Saglabāt' : 'Izveidot' }}</button>
         </div>
       </form>
     </div>

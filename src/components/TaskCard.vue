@@ -13,8 +13,8 @@ const emit = defineEmits<{
 const timestamp = computed(() => {
   const { createdAt, updatedAt } = props.task
   return updatedAt === createdAt
-    ? `Created ${formatRelativeTime(createdAt)}`
-    : `Updated ${formatRelativeTime(updatedAt)}`
+    ? `Izveidots ${formatRelativeTime(createdAt)}`
+    : `Atjaunināts ${formatRelativeTime(updatedAt)}`
 })
 
 const onDragStart = (event: DragEvent): void => {
@@ -34,8 +34,8 @@ const onDragStart = (event: DragEvent): void => {
     <div class="task-card-top">
       <h3 class="task-title">{{ task.title }}</h3>
       <div class="task-actions" @dblclick.stop>
-        <button class="icon-btn" aria-label="Edit task" @click="emit('edit')">✎</button>
-        <button class="icon-btn danger" aria-label="Delete task" @click="emit('delete')">✕</button>
+        <button class="icon-btn" aria-label="Rediģēt uzdevumu" @click="emit('edit')">✎</button>
+        <button class="icon-btn danger" aria-label="Dzēst uzdevumu" @click="emit('delete')">✕</button>
       </div>
     </div>
     <p v-if="task.description" class="task-description">{{ task.description }}</p>

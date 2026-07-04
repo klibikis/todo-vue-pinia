@@ -54,8 +54,8 @@ const onDrop = (event: DragEvent): void => {
         @delete="emit('delete', task)"
       />
     </TransitionGroup>
-    <p v-if="tasks.length === 0" class="empty">{{ filtersActive ? 'No matching tasks' : 'No tasks' }}</p>
-    <button class="btn btn-ghost add-btn" @click="emit('add')">+ Add task</button>
+    <p v-if="tasks.length === 0" class="empty">{{ filtersActive ? 'Nav atbilstošu uzdevumu' : 'Nav uzdevumu' }}</p>
+    <button class="btn btn-ghost add-btn" @click="emit('add')">+ Pievienot uzdevumu</button>
   </section>
 </template>
 
@@ -118,6 +118,19 @@ const onDrop = (event: DragEvent): void => {
 
 .add-btn {
   margin-top: auto;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.column:hover .add-btn,
+.add-btn:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .add-btn {
+    opacity: 1;
+  }
 }
 
 .card-move,

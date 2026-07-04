@@ -8,7 +8,7 @@ const DIVISIONS: { amount: number; unit: Intl.RelativeTimeFormatUnit }[] = [
   { amount: Number.POSITIVE_INFINITY, unit: 'years' },
 ]
 
-const formatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+const formatter = new Intl.RelativeTimeFormat('lv', { numeric: 'auto' })
 
 export const formatRelativeTime = (isoDate: string): string => {
   let duration = (new Date(isoDate).getTime() - Date.now()) / 1000

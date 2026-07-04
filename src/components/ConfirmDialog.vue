@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
       <h2>{{ title }}</h2>
       <p class="dialog-message">{{ message }}</p>
       <div class="modal-actions">
-        <button type="button" class="btn" @click="emit('cancel')">Cancel</button>
+        <button type="button" class="btn" @click="emit('cancel')">Atcelt</button>
         <button ref="confirmButton" type="button" class="btn btn-danger" @click="emit('confirm')">
           {{ confirmLabel }}
         </button>

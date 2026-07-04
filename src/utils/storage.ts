@@ -1,6 +1,6 @@
 import { TASK_STATUSES, type Task } from '../types/task'
 
-const STORAGE_KEY = 'kanban-lite.tasks'
+const STORAGE_KEY = 'todo-board'
 
 const isTask = (value: unknown): value is Task => {
   if (typeof value !== 'object' || value === null) return false
@@ -32,6 +32,6 @@ export const saveTasks = (tasks: Task[]): void => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
   } catch {
-    // Storage can be unavailable (private mode, quota); the app keeps working in memory.
+    console.log('Error saving tasks')
   }
 }

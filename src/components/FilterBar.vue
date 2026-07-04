@@ -18,7 +18,7 @@ watch(localQuery, (value) => {
 onBeforeUnmount(() => clearTimeout(debounceTimer))
 
 const filterOptions: { value: StatusFilter; label: string }[] = [
-  { value: 'all', label: 'All' },
+  { value: 'all', label: 'Visi' },
   ...TASK_STATUSES.map((status) => ({ value: status, label: STATUS_LABELS[status] })),
 ]
 </script>
@@ -29,10 +29,10 @@ const filterOptions: { value: StatusFilter; label: string }[] = [
       v-model="localQuery"
       class="search-input"
       type="search"
-      placeholder="Search tasks…"
-      aria-label="Search tasks"
+      placeholder="Meklēt uzdevumus…"
+      aria-label="Meklēt uzdevumus"
     />
-    <div class="status-filters" role="group" aria-label="Filter by status">
+    <div class="status-filters" role="group" aria-label="Filtrēt pēc statusa">
       <button
         v-for="option in filterOptions"
         :key="option.value"

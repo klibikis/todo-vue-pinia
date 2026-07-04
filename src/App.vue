@@ -47,8 +47,8 @@ const confirmDelete = (): void => {
 <template>
   <div class="app">
     <header class="app-header">
-      <h1>Kanban Lite</h1>
-      <button class="btn btn-primary" @click="openCreate()">+ New task</button>
+      <h1>Uzdevumu dēlis</h1>
+      <button class="btn btn-primary" @click="openCreate()">+ Jauns uzdevums</button>
     </header>
     <FilterBar />
     <main class="board">
@@ -73,9 +73,9 @@ const confirmDelete = (): void => {
     />
     <ConfirmDialog
       v-if="deletingTask"
-      :title='`Delete "${deletingTask.title}"?`'
-      message="This action cannot be undone."
-      confirm-label="Delete"
+      :title='`Vai dzēst "${deletingTask.title}"?`'
+      message="Šo darbību nevar atsaukt."
+      confirm-label="Dzēst"
       @confirm="confirmDelete"
       @cancel="deletingTask = null"
     />

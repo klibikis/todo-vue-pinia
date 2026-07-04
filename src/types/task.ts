@@ -14,7 +14,7 @@ export interface Task {
 }
 
 export const STATUS_LABELS: Record<TaskStatus, string> = {
-  todo: 'Todo',
-  'in-progress': 'In Progress',
-  done: 'Done',
+  todo: 'Darāmie',
+  'in-progress': 'Procesā',
+  done: 'Pabeigtie',
 }
