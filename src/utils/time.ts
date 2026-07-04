@@ -10,7 +10,7 @@ const DIVISIONS: { amount: number; unit: Intl.RelativeTimeFormatUnit }[] = [
 
 const formatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
 
-export function formatRelativeTime(isoDate: string): string {
+export const formatRelativeTime = (isoDate: string): string => {
   let duration = (new Date(isoDate).getTime() - Date.now()) / 1000
   for (const division of DIVISIONS) {
     if (Math.abs(duration) < division.amount) {

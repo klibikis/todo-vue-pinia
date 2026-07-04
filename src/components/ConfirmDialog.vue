@@ -11,7 +11,7 @@ const emit = defineEmits<{
 const confirmButton = useTemplateRef<HTMLButtonElement>('confirmButton')
 let previouslyFocused: Element | null = null
 
-function onKeydown(event: KeyboardEvent): void {
+const onKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape') emit('cancel')
 }
 

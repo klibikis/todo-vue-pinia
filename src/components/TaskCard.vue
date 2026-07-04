@@ -17,7 +17,7 @@ const timestamp = computed(() => {
     : `Updated ${formatRelativeTime(updatedAt)}`
 })
 
-function onDragStart(event: DragEvent): void {
+const onDragStart = (event: DragEvent): void => {
   if (!event.dataTransfer) return
   event.dataTransfer.setData('text/plain', props.task.id)
   event.dataTransfer.effectAllowed = 'move'

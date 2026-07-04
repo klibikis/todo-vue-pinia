@@ -29,11 +29,11 @@ export const useTaskStore = defineStore('tasks', () => {
     })
   })
 
-  function tasksByStatus(status: TaskStatus): Task[] {
+  const tasksByStatus = (status: TaskStatus): Task[] => {
     return visibleTasks.value.filter((task) => task.status === status)
   }
 
-  function addTask(draft: TaskDraft): void {
+  const addTask = (draft: TaskDraft): void => {
     const now = new Date().toISOString()
     tasks.value.push({
       id: crypto.randomUUID(),
@@ -45,7 +45,7 @@ export const useTaskStore = defineStore('tasks', () => {
     })
   }
 
-  function updateTask(id: string, draft: TaskDraft): void {
+  const updateTask = (id: string, draft: TaskDraft): void => {
     const task = tasks.value.find((item) => item.id === id)
     if (!task) return
     task.title = draft.title.trim()
@@ -54,14 +54,14 @@ export const useTaskStore = defineStore('tasks', () => {
     task.updatedAt = new Date().toISOString()
   }
 
-  function moveTask(id: string, status: TaskStatus): void {
+  const moveTask = (id: string, status: TaskStatus): void => {
     const task = tasks.value.find((item) => item.id === id)
     if (!task || task.status === status) return
     task.status = status
     task.updatedAt = new Date().toISOString()
   }
 
-  function deleteTask(id: string): void {
+  const deleteTask = (id: string): void => {
     tasks.value = tasks.value.filter((item) => item.id !== id)
   }
 

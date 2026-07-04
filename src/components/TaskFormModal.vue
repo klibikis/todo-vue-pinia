@@ -17,7 +17,7 @@ const showError = ref(false)
 const titleInput = useTemplateRef<HTMLInputElement>('titleInput')
 let previouslyFocused: Element | null = null
 
-function onKeydown(event: KeyboardEvent): void {
+const onKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape') emit('close')
 }
 
@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
   }
 })
 
-function submit(): void {
+const submit = (): void => {
   if (title.value.trim() === '') {
     showError.value = true
     titleInput.value?.focus()

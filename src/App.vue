@@ -18,18 +18,18 @@ const filtersActive = computed(
   () => store.searchQuery.trim() !== '' || store.statusFilter !== 'all',
 )
 
-function openCreate(status: TaskStatus = 'todo'): void {
+const openCreate = (status: TaskStatus = 'todo'): void => {
   editingTask.value = null
   newTaskStatus.value = status
   formOpen.value = true
 }
 
-function openEdit(task: Task): void {
+const openEdit = (task: Task): void => {
   editingTask.value = task
   formOpen.value = true
 }
 
-function handleSubmit(draft: TaskDraft): void {
+const handleSubmit = (draft: TaskDraft): void => {
   if (editingTask.value) {
     store.updateTask(editingTask.value.id, draft)
   } else {
@@ -38,7 +38,7 @@ function handleSubmit(draft: TaskDraft): void {
   formOpen.value = false
 }
 
-function confirmDelete(): void {
+const confirmDelete = (): void => {
   if (deletingTask.value) store.deleteTask(deletingTask.value.id)
   deletingTask.value = null
 }

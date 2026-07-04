@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 const isDragOver = ref(false)
 
-function onDragLeave(event: DragEvent): void {
+const onDragLeave = (event: DragEvent): void => {
   const { currentTarget, relatedTarget } = event
   if (
     currentTarget instanceof HTMLElement &&
@@ -26,7 +26,7 @@ function onDragLeave(event: DragEvent): void {
   isDragOver.value = false
 }
 
-function onDrop(event: DragEvent): void {
+const onDrop = (event: DragEvent): void => {
   isDragOver.value = false
   const id = event.dataTransfer?.getData('text/plain')
   if (id) emit('dropTask', id)

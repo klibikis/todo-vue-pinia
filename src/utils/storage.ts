@@ -2,7 +2,7 @@ import { TASK_STATUSES, type Task } from '../types/task'
 
 const STORAGE_KEY = 'kanban-lite.tasks'
 
-function isTask(value: unknown): value is Task {
+const isTask = (value: unknown): value is Task => {
   if (typeof value !== 'object' || value === null) return false
   const record = value as Record<string, unknown>
   return (
@@ -16,7 +16,7 @@ function isTask(value: unknown): value is Task {
   )
 }
 
-export function loadTasks(): Task[] {
+export const loadTasks = (): Task[] => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw === null) return []
@@ -28,7 +28,7 @@ export function loadTasks(): Task[] {
   }
 }
 
-export function saveTasks(tasks: Task[]): void {
+export const saveTasks = (tasks: Task[]): void => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
   } catch {
