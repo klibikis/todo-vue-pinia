@@ -14,7 +14,6 @@ export const useTaskStore = defineStore('tasks', () => {
   const searchQuery = ref('')
   const statusFilter = ref<StatusFilter>('all')
 
-  // Persist only task data; filter state is deliberately session-only.
   watch(tasks, (value) => saveTasks(value), { deep: true })
 
   const visibleTasks = computed<Task[]>(() => {
